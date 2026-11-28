@@ -56,6 +56,21 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
+      - name: Build the Play Store bundle
+        run: ./gradlew bundleGoogleGeckoIncludedRelease
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      # the bundle for Google Play Console, as an artifact of this run, not on the public release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tvakhi-${{ inputs.version }}-google-play
+          path: app/build/outputs/bundle/googleGeckoIncludedRelease/*.aab
+          retention-days: 30
+
       - name: Rename artifacts
         run: |
           for dir in genericGeckoIncluded genericGeckoExcluded; do
