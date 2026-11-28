@@ -37,8 +37,18 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      # the secret may come from Windows' certutil -encode: its BEGIN/END lines and line ends are left out
       - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > keystore.jks
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | grep -v -- '-----' | tr -d '\r\n\t ' | base64 -d > keystore.jks
+          if ! keytool -list -keystore keystore.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null; then
+            echo "::error::KEYSTORE_BASE64 isn't the keystore, or KEYSTORE_PASSWORD or KEY_ALIAS doesn't match it. Encode it again with: base64 -w0 keystore.jks (Linux/macOS), or [Convert]::ToBase64String([IO.File]::ReadAllBytes('keystore.jks')) in PowerShell."
+            exit 1
+          fi
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
 
       - name: Build GeckoIncluded
         run: ./gradlew assembleGenericGeckoIncludedRelease -PenableAbiSplits
