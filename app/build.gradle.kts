@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId = "io.github.halgurdh.tvakhi2"
-        versionCode = 83
-        versionName = "1.3.1"
+        versionCode = 84
+        versionName = "1.3.2"
 
         javaCompileOptions {
             annotationProcessorOptions {

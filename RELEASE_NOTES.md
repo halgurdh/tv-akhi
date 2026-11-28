@@ -1,1 +1,1 @@
-* Home page is no longer requested from a third-party server; it is bundled with the app
+* New logo: the play button now sits in the middle of the shield
