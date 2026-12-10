@@ -105,6 +105,16 @@
                 <data android:scheme="http" />
                 <data android:scheme="https" />
             </intent-filter>
+            <!-- Android App Link: https://akhibrowser.com/tv/... opens in TV Akhi when installed
+                 (verified by akhibrowser.com/.well-known/assetlinks.json). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" android:host="akhibrowser.com" android:pathPrefix="/tv" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".activity.history.HistoryActivity"
